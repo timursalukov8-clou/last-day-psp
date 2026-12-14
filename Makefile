@@ -13,4 +13,5 @@ LIBS = -lpspgum -lpspgu -lpspdisplay -lpspge -lpspctrl -lm
 EXTRA_TARGETS = EBOOT.PBP
 PSP_EBOOT_TITLE = LAST DAY - PSP Survival 3D
 
+PSPSDK := $(shell psp-config --pspsdk-path)
 include $(PSPSDK)/lib/build.mak
