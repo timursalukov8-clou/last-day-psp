@@ -1,0 +1,28 @@
+
+name: Build LAST DAY PSP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -w /src \
+            pspdev/pspdev:latest \
+            make
+
+      - name: Upload game
+        uses: actions/upload-artifact@v4
+        with:
+          name: LAST-DAY-PSP
+          path: EBOOT.PBP
